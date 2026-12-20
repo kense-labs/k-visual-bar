@@ -1,7 +1,7 @@
 namespace visual_bar;
 
 import std;
-import .internal.core;
+import .internal.visual_bar_core;
 
 struct BarLayout {
     ok:      bool = false,
@@ -21,7 +21,7 @@ fn group_bars(chart_w: i64, groups: i64, series: i64, group_gap: i64, bar_gap: i
     if chart_w <= 0 || groups <= 0 || series <= 0 || group_gap < 0 || bar_gap < 0 {
         return BarLayout { ok: false, rc: 1, .. };
     }
-    let gw = core::group_width(chart_w, groups, group_gap);
+    let gw = visual_bar_core::group_width(chart_w, groups, group_gap);
     if gw <= 0 {
         return BarLayout { ok: false, rc: 2, .. };
     }
