@@ -10,14 +10,14 @@ struct BarLayout {
     bar_w:   i64  = 0,
 }
 
-fn bar_diagnostic(rc: i64) -> const u8[:] {
+inline fn bar_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_bar_chart_spec"; }
     if rc == 2 { return "chart_too_narrow_for_bars"; }
     return "unknown_error";
 }
 
-fn group_bars(chart_w: i64, groups: i64, series: i64, group_gap: i64, bar_gap: i64) -> BarLayout {
+inline fn group_bars(chart_w: i64, groups: i64, series: i64, group_gap: i64, bar_gap: i64) -> BarLayout {
     if chart_w <= 0 || groups <= 0 || series <= 0 || group_gap < 0 || bar_gap < 0 {
         return BarLayout { ok: false, rc: 1, .. };
     }
